@@ -1,0 +1,71 @@
+terraform {
+  required_providers {
+    libvirt = {
+      source = "dmacvicar/libvirt"
+      version = "0.7.1"
+    }
+    template = {
+      source = "hashicorp/template"
+      version = "2.2.0"
+    }
+  }
+  
+}
+
+provider "libvirt" {
+  uri = "qemu:///system"    
+}
+
+resource "libvirt_cloudinit_disk" "vm_commoninit" {
+  count = length(var.vm_names)
+  name  = "${var.vm_names[count.index]}-commoninit.iso"
+  user_data = templatefile("${path.module}/cloud_init.cfg", {
+    hostname = var.vm_names[count.index],
+    fqdn = "${var.vm_names[count.index]}.${var.domain}"
+  })
+  network_config = templatefile("${path.module}/network_config.cfg", {
+    interface = var.interface,
+    ip_addr   = var.vm_ips[count.index]
+  })
+}
+
+
+resource "libvirt_volume" "vm_volume" {
+  count  = length(var.vm_names)
+  name   = "${var.vm_names[count.index]}-disk.qcow2"
+  pool   = "default"
+  source = var.vm_img_path
+  format = "qcow2"
+}
+
+resource "libvirt_domain" "vm" {
+  count  = length(var.vm_names)
+  name   = var.vm_names[count.index]
+  memory = var.vm_memory[count.index]
+  vcpu   = var.vm_vcpu[count.index]
+
+  network_interface {
+    network_name = "default"
+    addresses    = [var.vm_ips[count.index]]
+  }
+
+  disk {
+    volume_id = libvirt_volume.vm_volume[count.index].id
+  }
+
+  disk {
+    file = "/var/lib/libvirt/images/${var.vm_names[count.index]}-commoninit.iso"
+  }
+
+  console {
+    type        = "pty"
+    target_type = "serial"
+    target_port = "0"
+  }
+
+  graphics {
+    type        = "spice"
+    listen_type = "address"
+    autoport    = true
+  }
+}
