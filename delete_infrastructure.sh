@@ -13,4 +13,4 @@ if [ -z "$DEVICE" ]; then
 fi
 
 echo "Destroying the infrastructure for $DEVICE"
-terraform destroy -var-file="$DEVICE.tfvars"
+terraform destroy -var-file="./tfvars/$DEVICE.tfvars"
