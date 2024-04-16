@@ -1,11 +1,11 @@
 variable "vm_names" {
   description = "Names of the VMs"
-  default     = ["controlplane-1", "etcd-1", "worker-1"]
+  type        = list(string)
 }
 
 variable "vm_ips" {
   description = "IP addresses for the VMs"
-  default     = ["192.168.122.111", "192.168.122.121", "192.168.122.131"]
+  type        = list(string)
 }
 
 variable "vm_memory" {
