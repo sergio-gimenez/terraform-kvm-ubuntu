@@ -17,8 +17,16 @@ This repository contains the necessary Terraform configurations and scripts for 
 ## Prerequisites
 
 Before you begin, ensure you have the following installed on your system:
-- Terraform (v1.0 or newer)
-- Appropriate access rights to manage infrastructure on the target devices or platforms.
+- **Linux System**: A Linux computer (VM or physical) with the required KVM/libvirt components installed ([kvmhost setup guide](https://linuxhint.com/install-kvm-ubuntu-22-04/)).
+- **Terraform**: Install Terraform (v1.3.7) from [HashiCorp's official site](https://developer.hashicorp.com/terraform/cli/install/apt).
+
+Additionally, configure `libvirt` on your system to allow Terraform to manage virtual machines without security restrictions:
+
+```bash
+sudo sed -i '/^#*security_driver/c\security_driver = "none"' /etc/libvirt/qemu.conf
+sudo systemctl restart libvirtd
+sudo systemctl status libvirtd
+```
 
 ## Usage
 
@@ -27,7 +35,7 @@ Before you begin, ensure you have the following installed on your system:
 1. **Configure the Device Variable**: Open `deploy_infrastructure.sh` and set the `DEVICE` variable to match the device name for which you are deploying the infrastructure. The device name should correspond to a `.tfvars` file.
 
    ```bash
-   DEVICE="sna-nuc-9"  # Example: sna-nuc-8, sna-nuc-9, sna-nuc-10
+   DEVICE="sna-nuc-9"  # Environments accepted: sna-nuc-8|sna-nuc-9|sna-nuc-10
    ```
 
 2. **Deploy the Infrastructure**: Run the deployment script after configuring the device. This script applies Terraform configurations using the specified device settings.
@@ -47,5 +55,6 @@ To destroy the infrastructure that has been deployed, run the following script:
 ### Modifying Configurations
 
 To change configurations for any specific device:
-1. Edit the corresponding `*.tfvars` file.
-2. Re-run the deployment script to apply changes.
+1. To modify hostnames or IPs; Edit the corresponding `*.tfvars` file.
+2. To modify any other variable; Edit `variables.tf` file
+3. Re-run the deployment script to apply changes.
