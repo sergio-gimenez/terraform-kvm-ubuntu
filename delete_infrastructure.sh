@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Uncomment the next line and set the DEVICE appropriately when running the script.
-#DEVICE="sna-nuc-8"  # Example: sna-nuc-8, sna-nuc-9, sna-nuc-10
+#DEVICE="sna-nuc-8"  # sna-nuc-8|sna-nuc-9|sna-nuc-10
 
 # Check if the DEVICE variable is set and not empty
 if [ -z "$DEVICE" ]; then
@@ -10,5 +10,5 @@ if [ -z "$DEVICE" ]; then
     exit 1
 fi
 
-echo "Destroying the infrastructure for $DEVICE"
+echo "Deleting the infrastructure for $DEVICE"
 terraform destroy -var-file="./tfvars/$DEVICE.tfvars"
