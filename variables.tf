@@ -25,7 +25,7 @@ variable "vm_disk" {
 
 variable "vm_img_path" {
   description = "Path to the VM disk image"
-  default     = "/var/lib/libvirt/images/jammy-server-cloudimg-amd64.img"
+  default     = "https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64.img"
 }
 
 variable "interface" {
@@ -37,3 +37,4 @@ variable "domain" {
   description = "Domain for the VMs"
   default     = "ub-pilot.i2cat.net"
 }
+
