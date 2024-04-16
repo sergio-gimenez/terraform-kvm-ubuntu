@@ -15,12 +15,17 @@ variable "vm_memory" {
 
 variable "vm_vcpu" {
   description = "Number of vCPUs for the VMs"
-  default     = [2, 4, 7] # 2 vCPUs, 4 vCPUs, approx 6.5 rounded to 7
+  default     = [3, 2, 7] # 2 vCPUs, 4 vCPUs, 7vCPUs
+}
+
+variable "vm_disk" {
+  description = "Disk sizes for the VMs in GB"
+  default     = [40, 50, 100]  # 40GB, 50GB, 100GB
 }
 
 variable "vm_img_path" {
   description = "Path to the VM disk image"
-  default     = "/var/lib/libvirt/images/ubuntu-22.04.4-live-server-amd64.iso"
+  default     = "/var/lib/libvirt/images/jammy-server-cloudimg-amd64.img"
 }
 
 variable "interface" {
@@ -30,5 +35,5 @@ variable "interface" {
 
 variable "domain" {
   description = "Domain for the VMs"
-  default     = "i2cat.ub-pilot"
+  default     = "ub-pilot.i2cat.net"
 }

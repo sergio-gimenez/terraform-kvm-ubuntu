@@ -9,11 +9,17 @@ terraform {
       version = "2.2.0"
     }
   }
-  
 }
 
 provider "libvirt" {
   uri = "qemu:///system"    
+}
+
+resource "libvirt_volume" "base_volume" {
+  name   = "base-jammy-disk"
+  pool   = "default"
+  source = var.vm_img_path
+  format = "qcow2"
 }
 
 resource "libvirt_cloudinit_disk" "vm_commoninit" {
@@ -29,13 +35,13 @@ resource "libvirt_cloudinit_disk" "vm_commoninit" {
   })
 }
 
-
 resource "libvirt_volume" "vm_volume" {
   count  = length(var.vm_names)
   name   = "${var.vm_names[count.index]}-disk.qcow2"
   pool   = "default"
-  source = var.vm_img_path
   format = "qcow2"
+  base_volume_id = libvirt_volume.base_volume.id
+  size   = var.vm_disk[count.index] * 1024 * 1024 * 1024
 }
 
 resource "libvirt_domain" "vm" {
@@ -68,4 +74,10 @@ resource "libvirt_domain" "vm" {
     listen_type = "address"
     autoport    = true
   }
+}
+
+output "vm_name_ips" {
+  value = [for idx in range(length(var.vm_names)): 
+           "${var.vm_names[idx]} - ${var.vm_ips[idx]}"]
+  description = "List of VM names with their corresponding IP addresses"
 }
