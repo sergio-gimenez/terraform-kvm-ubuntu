@@ -28,6 +28,11 @@ variable "vm_img_path" {
   default     = "https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64.img"
 }
 
+variable "host_bridge_name" {
+  description = "Name of the network bridge for VMs (must exist at host level)"
+  default     = "k8s-bridge"
+}
+
 variable "interface" {
   description = "Network interface for VMs"
   default     = "ens3"

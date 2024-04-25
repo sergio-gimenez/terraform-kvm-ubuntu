@@ -29,7 +29,7 @@ resource "libvirt_cloudinit_disk" "vm_commoninit" {
     hostname = var.vm_names[count.index],
     fqdn = "${var.vm_names[count.index]}.${var.domain}"
   })
-  network_config = templatefile("${path.module}/network_config.cfg", {
+  network_config = templatefile("${path.module}/network_config_static.cfg", {
     interface = var.interface,
     ip_addr   = var.vm_ips[count.index]
   })
@@ -51,8 +51,8 @@ resource "libvirt_domain" "vm" {
   vcpu   = var.vm_vcpu[count.index]
 
   network_interface {
-    network_name = "default"
-    addresses    = [var.vm_ips[count.index]]
+    bridge 	= var.host_bridge_name
+    addresses 	= [var.vm_ips[count.index]]
   }
 
   disk {
@@ -81,3 +81,4 @@ output "vm_name_ips" {
            "${var.vm_names[idx]} - ${var.vm_ips[idx]}"]
   description = "List of VM names with their corresponding IP addresses"
 }
+
