@@ -82,3 +82,8 @@ output "vm_name_ips" {
   description = "List of VM names with their corresponding IP addresses"
 }
 
+output "notification" {
+  value = "Congratulations, your VM(s) will be accessible soon.
+           Note: If connectivity between VMs in different nodes is required, don't forget to add the corresponding routes and iptables rules."
+}
+
