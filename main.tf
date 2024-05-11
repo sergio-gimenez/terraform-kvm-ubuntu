@@ -77,8 +77,9 @@ resource "libvirt_domain" "vm" {
 }
 
 output "vm_name_ips" {
-  value = [for idx in range(length(var.vm_names)): 
-           "${var.vm_names[idx]} - ${var.vm_ips[idx]}"]
+  value = [
+    for idx in range(length(var.vm_names)) : "${var.vm_names[idx]} - ${var.vm_ips[idx]}"
+  ]
   description = "List of VM names with their corresponding IP addresses"
 }
 
