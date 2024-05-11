@@ -51,7 +51,7 @@ resource "libvirt_domain" "vm" {
   vcpu   = var.vm_vcpu[count.index]
 
   network_interface {
-    bridge 	= var.host_bridge_name
+    network_name= var.libvirt_network_name
     addresses 	= [var.vm_ips[count.index]]
   }
 

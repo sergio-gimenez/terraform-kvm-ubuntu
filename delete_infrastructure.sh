@@ -1,14 +1,8 @@
 #!/bin/bash
 
-# Set the DEVICE appropriately when running the script.
-DEVICE=""  # sna-nuc-8|sna-nuc-9|sna-nuc-10
-
-# Check if the DEVICE variable is set and not empty
-if [ -z "$DEVICE" ]; then
-    echo "Error: DEVICE variable is not set. Please specify a device name within the script."
-    echo "Set it to a valid device name, e.g., DEVICE=\"sna-nuc-9\""
-    exit 1
-fi
+# Automatically set DEVICE based on the hostname of the machine
+DEVICE=$(hostname)
 
 echo "Deleting the infrastructure for $DEVICE"
 terraform destroy -var-file="./tfvars/$DEVICE.tfvars"
+

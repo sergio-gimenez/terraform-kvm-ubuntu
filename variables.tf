@@ -15,7 +15,7 @@ variable "vm_memory" {
 
 variable "vm_vcpu" {
   description = "Number of vCPUs for the VMs"
-  default     = [3, 2, 7] # 2 vCPUs, 4 vCPUs, 7vCPUs
+  default     = [3, 3, 6] # 3 vCPUs, 3 vCPUs, 6vCPUs
 }
 
 variable "vm_disk" {
@@ -28,9 +28,9 @@ variable "vm_img_path" {
   default     = "https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64.img"
 }
 
-variable "host_bridge_name" {
-  description = "Name of the network bridge for VMs (must exist at host level)"
-  default     = "k8s-bridge"
+variable "libvirt_network_name" {
+  description = "Name of the libvirt network with which the VM(s) connects to the host"
+  default     = "default"
 }
 
 variable "interface" {
