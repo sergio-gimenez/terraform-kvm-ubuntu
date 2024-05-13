@@ -32,13 +32,7 @@ sudo systemctl status libvirtd
 
 ### Setting Up the Infrastructure
 
-1. **Configure the Device Variable**: Open `deploy_infrastructure.sh` and set the `DEVICE` variable to match the device name for which you are deploying the infrastructure. The device name should correspond to a `.tfvars` file.
-
-   ```bash
-   DEVICE="sna-nuc-9"  # Environments accepted: sna-nuc-8|sna-nuc-9|sna-nuc-10
-   ```
-
-2. **Deploy the Infrastructure**: Run the deployment script after configuring the device. This script applies Terraform configurations using the specified device settings.
+2. **Deploy the Infrastructure**: Run the deployment script. This script applies Terraform configurations using the specified device settings.
 
    ```bash
    ./deploy_infrastructure.sh

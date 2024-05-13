@@ -30,7 +30,12 @@ variable "vm_img_path" {
 
 variable "libvirt_network_name" {
   description = "Name of the libvirt network with which the VM(s) connects to the host"
-  default     = "default"
+  type        = string
+}
+
+variable "gateway_ip" {
+  description = "Default gateway IP address for the VM"
+  type        = string
 }
 
 variable "interface" {
@@ -42,4 +47,3 @@ variable "domain" {
   description = "Domain for the VMs"
   default     = "ub-pilot.i2cat.net"
 }
-

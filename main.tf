@@ -1,18 +1,18 @@
 terraform {
   required_providers {
     libvirt = {
-      source = "dmacvicar/libvirt"
+      source   = "dmacvicar/libvirt"
       version = "0.7.1"
     }
     template = {
-      source = "hashicorp/template"
+      source  = "hashicorp/template"
       version = "2.2.0"
     }
   }
 }
 
 provider "libvirt" {
-  uri = "qemu:///system"    
+  uri = "qemu:///system"
 }
 
 resource "libvirt_volume" "base_volume" {
@@ -29,9 +29,10 @@ resource "libvirt_cloudinit_disk" "vm_commoninit" {
     hostname = var.vm_names[count.index],
     fqdn = "${var.vm_names[count.index]}.${var.domain}"
   })
-  network_config = templatefile("${path.module}/network_config_static.cfg", {
+  network_config = templatefile("${path.module}/network/network_config_static.cfg", {
     interface = var.interface,
     ip_addr   = var.vm_ips[count.index]
+    gateway_ip  = var.gateway_ip
   })
 }
 
@@ -49,6 +50,7 @@ resource "libvirt_domain" "vm" {
   name   = var.vm_names[count.index]
   memory = var.vm_memory[count.index]
   vcpu   = var.vm_vcpu[count.index]
+  running = true
 
   network_interface {
     network_name= var.libvirt_network_name
@@ -82,4 +84,3 @@ output "vm_name_ips" {
   ]
   description = "List of VM names with their corresponding IP addresses"
 }
-
