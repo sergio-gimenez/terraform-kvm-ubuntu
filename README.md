@@ -32,11 +32,11 @@ sudo systemctl status libvirtd
 
 ### Setting Up the Infrastructure
 
-2. **Deploy the Infrastructure**: Run the deployment script. This script applies Terraform configurations using the specified device settings.
+To provision the infrastructure run the deployment script. This script applies Terraform configurations using the specified device settings.
 
-   ```bash
-   ./deploy_infrastructure.sh
-   ```
+```bash
+./deploy_infrastructure.sh
+```
 
 ### Cleaning Up the Infrastructure
 
