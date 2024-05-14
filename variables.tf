@@ -5,17 +5,17 @@ variable "vm_names" {
 
 variable "vm_memory" {
   description = "Memory allocation for the VMs, in MB"
-  default     = [6144, 8192, 35840] # 6GB, 8GB, 35GB
+  type        = list(number)
 }
 
 variable "vm_vcpu" {
   description = "Number of vCPUs for the VMs"
-  default     = [3, 3, 6] # 3 vCPUs, 3 vCPUs, 6vCPUs
+  type        = list(number)
 }
 
 variable "vm_disk" {
   description = "Disk sizes for the VMs in GB"
-  default     = [40, 50, 100]  # 40GB, 50GB, 100GB
+  type        = list(number)
 }
 
 variable "libvirt_network_name" {
