@@ -65,4 +65,4 @@ else
     echo "Failed to determine the octet. No rule added."
 fi
 
-echo "Default rules have been deleted from LIBVIRT_FWI, LIBVIRT_FWO, and LIBVIRT_PRT. New POSTROUTING rule added."
+echo "Default rules have been deleted from LIBVIRT_FWI, LIBVIRT_FWO, and LIBVIRT_PRT."

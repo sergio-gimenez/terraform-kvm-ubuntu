@@ -17,6 +17,7 @@ echo "Managing iptables added by libvirt by default"
 sudo ./network/manage_iptables.sh
 # sudo iptables -L -v && sudo iptables -t nat -L -v
 
+echo ""
 virsh list
 
 echo ""
