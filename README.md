@@ -1,7 +1,7 @@
 
-# UB/K8s Pilot - Infrastructure Deployment
+# UB/K8s Pilot - Infrastructure Deployment (Terraform, KVM)
 
-This repository contains the necessary Terraform configurations and scripts for setting up a Kubernetes cluster on specified devices. The infrastructure is managed separately for each device, with dedicated Terraform variable files for each node.
+This repository contains the necessary Terraform configurations and scripts for setting up the VMs that host the HA Kubernetes cluster required for the project. The infrastructure is managed separately for each device, with dedicated Terraform variable files for each node. This repository is reflecting the Terraform and KVM related stuff. For the Kubernetes installation, please check [this](https://github.com/adrian-pino/k8s-installation) repo.
 
 ## Project Structure
 
