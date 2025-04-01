@@ -1,0 +1,20 @@
+<!-- 
+Requirements: Apply the following netplan file or the set the equivalent network config
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    eno1:
+      dhcp4: false
+  bridges:
+    kube-bridge:
+      interfaces:
+        - eno1
+      dhcp4: true
+      macaddress: a4:ae:12:35:22:01  # explicitly set to eno1's MAC, as I reserved a static IP to it
+-->
+<network connections='1'>
+  <name>bridged-sna-vlan</name>
+  <forward mode='bridge'/>
+  <bridge name='kube-bridge'/>
+</network>

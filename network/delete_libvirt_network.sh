@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Define the network name dynamically based on the hostname
-NETWORK_NAME="k8s-nodes-network-$HOSTNAME"
+NETWORK_NAME="bridged-sna-vlan"
 
 # Function to check if the network exists
 network_exists() {
