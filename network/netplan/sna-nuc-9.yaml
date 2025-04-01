@@ -1,0 +1,32 @@
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    eno1:
+      dhcp4: true
+      routes:
+        # SNA-NUC-8
+        - to: 192.168.131.11/32
+          via: 172.27.13.129
+        - to: 192.168.131.12/32
+          via: 172.27.13.129
+        - to: 192.168.131.13/32
+          via: 172.27.13.129
+        # SNA-NUC-10
+        - to: 192.168.133.11/32
+          via: 172.27.13.128
+        - to: 192.168.133.12/32
+          via: 172.27.13.128
+        - to: 192.168.133.13/32
+          via: 172.27.13.128
+  vlans:
+    eno1.47:
+      id: 47
+      link: eno1
+      addresses: []
+  bridges:
+    br0.47:
+      interfaces:
+        - eno1.47
+      addresses:
+        - 192.168.140.12/24
