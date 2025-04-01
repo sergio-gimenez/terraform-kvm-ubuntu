@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# Note: is it recommended to automate the execution of this script after every reboot
+
 # Function to delete rules by searching for specific reject messages
 delete_iptables_rule() {
     local chain=$1
