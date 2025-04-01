@@ -1,10 +1,7 @@
 #!/bin/bash
 
-# Automatically set DEVICE based on the hostname of the machine
-DEVICE=$(hostname)
-
-echo "Deleting the infrastructure for $DEVICE"
-terraform destroy -var-file="./tfvars/$DEVICE.tfvars"
+echo "Deleting the infrastructure specified in /tfvars/config.tfvars"
+terraform destroy -var-file="./tfvars/config.tfvars"
 
 #echo " "
 #echo "Deleting the libvirt network"
