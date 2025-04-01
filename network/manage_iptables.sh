@@ -1,6 +1,8 @@
 #!/bin/bash
 
 # Note: is it recommended to automate the execution of this script after every reboot
+# e.g: with a cronjob
+# @reboot sudo /home/apino/ub-k8s-pilot-infrastructure-automation/network/delete_reject_iptables_for_libvirt.sh
 
 # Function to delete rules by searching for specific reject messages
 delete_iptables_rule() {
