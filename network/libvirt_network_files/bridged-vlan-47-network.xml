@@ -1,6 +1,7 @@
 <!-- 
 Requirements: 
-The following netplan or something equivalent
+1) Create a ticket so DIS configure the VLAN 47 (or any other)
+2) The following netplan or something equivalent
   vlans:
     eno1.47:
       id: 47
