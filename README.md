@@ -1,6 +1,6 @@
 # Infrastructure-as-a-Code: Ubuntu VMs (Terraform, KVM)
 
-This repository contains the necessary Terraform configurations and scripts for setting up VMs. The infrastructure is managed separately for each device, with dedicated Terraform variable files for each node. This repository reflects the Terraform and KVM-related setup.
+This repository contains the necessary Terraform configurations and scripts for setting up Ubuntu VMs.
 
 ## Project Structure
 
