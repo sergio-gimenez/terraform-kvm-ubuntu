@@ -46,6 +46,11 @@ vm_vcpu   = [3, 3, 3, 4, 4]
 vm_disk   = [40, 40, 40, 100, 100]
 ```
 
+### Download Dependencies
+```bash
+./download_dependencies.sh
+```
+
 ### Setting Up the Infrastructure
 
 Now that the flavours have been specified, we are ready to provision the infrastructure with Terraform:
