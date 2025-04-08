@@ -29,9 +29,26 @@ sudo systemctl status libvirtd
 
 ## Usage
 
+### Configure the VMs flavours
+
+Before deploying the infrastructure, you must define the desired hardware specifications (flavours) of each VM in the `tfvars/config.tfvars` file. This includes:
+
+- `vm_names`: List of VM instance names.
+- `vm_memory`: Memory (in MB) for each VM. For example, `6144` means 6 GB.
+- `vm_vcpu`: Number of virtual CPUs assigned to each VM.
+- `vm_disk`: Disk size (in GB) for each VM.
+
+Example configuration:
+```hcl
+vm_names  = ["kubecp-1", "kubecp-2", "kubecp-3", "kubeworker-1", "kubeworker-2"]
+vm_memory = [6144, 6144, 6144, 8192, 8192] # 6144 = 6 GB. 8192 = 8 GB
+vm_vcpu   = [3, 3, 3, 4, 4]
+vm_disk   = [40, 40, 40, 100, 100]
+```
+
 ### Setting Up the Infrastructure
 
-To provision the infrastructure, run the deployment script. This script applies Terraform configurations using the specified device settings.
+Now that the flavours have been specified, we are ready to provision the infrastructure with Terraform:
 
 ```bash
 ./deploy_infrastructure.sh
