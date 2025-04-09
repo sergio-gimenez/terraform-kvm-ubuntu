@@ -1,5 +1,8 @@
 <!-- 
-Requirements: Apply the following netplan file or the set the equivalent network config
+Note: a bridge is required to interconnect the VMs deployed by Terraform 
+- The following netplan configuration (or the equivalent network config) should be applied
+- Please adapt the en01 interface name to your host's network interface name.
+- Same with the MAC (it is not mandatory, but recommended to obtain the same IP address)
 network:
   version: 2
   renderer: networkd
@@ -7,7 +10,7 @@ network:
     eno1:
       dhcp4: false
   bridges:
-    kube-bridge:
+    tf-bridge:
       interfaces:
         - eno1
       dhcp4: true
@@ -16,5 +19,5 @@ network:
 <network connections='1'>
   <name>bridged-sna-vlan</name>
   <forward mode='bridge'/>
-  <bridge name='kube-bridge'/>
+  <bridge name='tf-bridge'/>
 </network>
