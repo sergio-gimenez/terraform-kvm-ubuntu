@@ -1,8 +1,6 @@
 #!/bin/bash
 
-# Net 1
-#########
-# Define the network name based on the hostname
+# Define the network name
 NETWORK_NAME="bridged-sna-vlan"
 
 # Define the network configuration (assumes XML file is named according to the network)
