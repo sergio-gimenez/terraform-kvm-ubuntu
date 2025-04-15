@@ -1,10 +1,12 @@
-vm_names = ["kubecp-1", "kubecp-2", "kubecp-3", "kubeworker-1", "kubeworker-2"]
-vm_memory = [6144, 6144, 6144, 8192, 8192] # 6144 = 6 GB. 8192 = 8GB
-vm_vcpu = [3, 3, 3, 4, 4]
-vm_disk = [40, 40, 40, 100, 100]
+vm_names = ["cilium-cp", "cilium-worker"]
+vm_ips=[172.27.13.210, 172.27.13.211]
+gateway_ip = "172.27.13.1"
+vm_memory = [5120, 20480]
+vm_vcpu = [10, 10]
+vm_disk = [50, 50]
 
 # No need to touch
 libvirt_network_name = "bridged-sna-vlan"
 interface = "ens3"
 domain = "sna.i2cat.net"
-vm_img_path = "https://cloud-images.ubuntu.com/oracular/current/oracular-server-cloudimg-amd64.img"
+vm_img_path = "https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64-disk-kvm.img"
