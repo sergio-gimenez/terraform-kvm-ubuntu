@@ -1,5 +1,5 @@
 vm_names = ["cilium-cp", "cilium-worker"]
-vm_ips=[172.27.13.210, 172.27.13.211]
+vm_ips=["172.27.13.210", "172.27.13.211"]
 gateway_ip = "172.27.13.1"
 vm_memory = [5120, 20480]
 vm_vcpu = [10, 10]
