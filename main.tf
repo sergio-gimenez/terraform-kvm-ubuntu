@@ -50,6 +50,10 @@ resource "libvirt_domain" "vm" {
   vcpu   = var.vm_vcpu[count.index]
   running = true
 
+  cpu {
+    mode = "host-passthrough"
+  }
+  
   network_interface {
     network_name= var.libvirt_network_name
   }
