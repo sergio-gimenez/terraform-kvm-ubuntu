@@ -3,6 +3,16 @@ variable "vm_names" {
   type        = list(string)
 }
 
+variable "vm_ips" {
+  description = "IP addresses for the VMs"
+  type        = list(string)
+}
+
+variable "gateway_ip" {
+  description = "Default gateway IP address for the VM"
+  type        = string
+}
+
 variable "vm_memory" {
   description = "Memory allocation for the VMs, in MB"
   type        = list(number)
