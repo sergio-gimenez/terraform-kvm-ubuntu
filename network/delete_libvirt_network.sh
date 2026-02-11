@@ -1,28 +1,32 @@
 #!/bin/bash
 
-# Define the network name dynamically based on the hostname
-NETWORK_NAME="bridged-sna-vlan"
+set -euo pipefail
 
-# Function to check if the network exists
+NETWORK_NAME="${1:-bridged-sna-vlan}"
+LIBVIRT_URI="qemu:///system"
+VIRSH="virsh -c $LIBVIRT_URI"
+
 network_exists() {
-    virsh net-info "$NETWORK_NAME" &> /dev/null
+  $VIRSH net-info "$NETWORK_NAME" >/dev/null 2>&1
 }
 
-# Stop the network if it exists and is running
-if network_exists; then
-    echo "Stopping network: $NETWORK_NAME"
-    virsh net-destroy "$NETWORK_NAME"
-else
-    echo "Network $NETWORK_NAME does not exist."
-    exit 1
+if ! network_exists; then
+  echo "Network $NETWORK_NAME does not exist. Nothing to delete."
+  exit 0
 fi
 
-# Undefine the network, removing its configuration
-if network_exists; then
-    echo "Undefining network: $NETWORK_NAME"
-    virsh net-undefine "$NETWORK_NAME"
+# Stop the network if it is running
+if [ "$($VIRSH net-info "$NETWORK_NAME" | awk '/Active:/ {print $2}')" = "yes" ]; then
+  echo "Stopping network: $NETWORK_NAME"
+  $VIRSH net-destroy "$NETWORK_NAME"
 else
-    echo "Network $NETWORK_NAME already undefined."
+  echo "Network $NETWORK_NAME already stopped."
+fi
+
+# Undefine the network
+if network_exists; then
+  echo "Undefining network: $NETWORK_NAME"
+  $VIRSH net-undefine "$NETWORK_NAME"
 fi
 
 echo "Network $NETWORK_NAME has been deleted."

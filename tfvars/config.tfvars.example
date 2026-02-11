@@ -1,0 +1,18 @@
+vm_names   = ["vm-1"]
+vm_ips     = []
+gateway_ip = ""
+vm_memory  = [2048]
+vm_vcpu    = [2]
+vm_disk    = [20]
+
+vm_users = [
+  { name = "myuser", password = "changeme", sudo = true }
+]
+root_password       = "changeme"
+ssh_authorized_keys = []
+
+libvirt_network_name = "bridged-virt-net"
+network_mode         = "dhcp"
+interface            = "ens3"
+domain               = "local"
+vm_img_path          = "https://cloud.debian.org/images/cloud/trixie/daily/latest/debian-13-generic-amd64-daily.qcow2"

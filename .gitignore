@@ -1,3 +1,6 @@
 .terraform
 .terraform.lock*
 terraform.*
+tfvars/config.tfvars
+tfvars/config.tfvars.bak-*
+tfvars/config.tfvars.*-backup
